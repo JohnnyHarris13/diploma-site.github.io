@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tattoo Studio - Тату салон и галерея</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: #111;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #ff6b6b;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.stroistyle.com/posts/6676335-interer-tatu-studii-1.jpg') no-repeat center center/cover;
+            height: 70vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+            background-attachment: fixed; /* Фон остается неподвижным при прокрутке */
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #ff6b6b;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #ff5252;
+        }
+        
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+            color: #111;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .reviews {
+            background-color: #f9f9f9;
+        }
+        
+        .review-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .review-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #666;
+        }
+        
+        .review-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .review-date {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .review-text {
+            color: #555;
+            font-style: italic;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .contact-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .contact-item i {
+            font-size: 2rem;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+        
+        footer {
+            background-color: #111;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        /* Кнопка "Наверх" */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #ff6b6b;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 99;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-to-top:hover {
+            background-color: #ff5252;
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .scroll-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        /* Добавить в секцию <style> */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+    animation: modalFadeIn 0.3s;
+}
+
+@keyframes modalFadeIn {
+    from {opacity: 0; transform: translateY(-50px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+.close:hover {
+    color: #000;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color:#000;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #ff6b6b;
+}
+
+/* Для мобильных устройств */
+@media (max-width: 768px) {
+    .modal-content {
+        margin: 10% auto;
+        padding: 20px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">INKERS</div>
+                <nav>
+                    <ul>
+                        <li><a href="#gallery">Галерея</a></li>
+                        <li><a href="#reviews">Отзывы</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <h1>INKERS</h1>
+        <p>Профессиональная тату-студия с более чем 10-летним опытом. Создаем уникальные татуировки, которые останутся с вами на всю жизнь.</p>
+        <a href="#contact" class="btn">Записаться на консультацию</a>
+        <!-- Добавить после кнопки "Записаться на консультацию" -->
+<div id="bookingModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Запись на сеанс</h2>
+        <form id="bookingForm">
+            <div class="form-group">
+                <label for="name">Имя *</label>
+                <input type="text" id="name" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Телефон *</label>
+                <input type="tel" id="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email">
+            </div>
+            <div class="form-group">
+                <label for="tattooType">Тип татуировки</label>
+                <select id="tattooType">
+                    <option value="">Выберите тип</option>
+                    <option value="рукав">Рукав</option>
+                    <option value="небольшая">Небольшая тату</option>
+                    <option value="спина">Тату на спине</option>
+                    <option value="нога">Тату на ноге</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="date">Желаемая дата</label>
+                <input type="date" id="date">
+            </div>
+            <div class="form-group">
+                <label for="comment">Описание идеи</label>
+                <textarea id="comment" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn">Отправить заявку</button>
+        </form>
+    </div>
+</div>
+
+    </section>
+    
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title">Наши работы</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTy45Myz5EximE4e7s6TIwkgu3GjiJZ2J59HA&s" alt="Тату работа 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://tattooclassic.ru/wp-content/uploads/2020/01/rukav-tatu.jpg" alt="Тату работа 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://artofpain.ru/sites/default/files/styles/full_style/public/msg697828369-8353_2y.jpg" alt="Тату работа 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://tattooclassic.ru/wp-content/uploads/2020/01/tattoo-classic-7.jpg" alt="Тату работа 4">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/236x/18/0b/f2/180bf212c1485b3a7b8a5e3f8c522493.jpg" alt="Тату работа 5">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQE41cy4UZgBOpbwaU8zD0xguQ7je_aN8wR3A&s" alt="Тату работа 6">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2 class="section-title">Отзывы клиентов</h2>
+            <div class="review-cards">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">АК</div>
+                        <div>
+                            <div class="review-name">Алексей К.</div>
+                            <div class="review-date">15 мая 2026</div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        Отличная студия! Мастер Антон сделал мне татуировку по моему эскизу. Все очень аккуратно и профессионально. Обязательно вернусь за следующим рисунком!
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">МС</div>
+                        <div>
+                            <div class="review-name">Мария С.</div>
+                            <div class="review-date">2 апреля 2026</div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        Делала первую татуировку, очень переживала. Но мастер все подробно объяснил, процесс прошел безболезненно. Результат превзошел все ожидания!
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">ДИ</div>
+                        <div>
+                            <div class="review-name">Дмитрий И.</div>
+                            <div class="review-date">20 марта 2026</div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        Делал тату на руке. Студия чистая, оборудование современное, мастера настоящие профессионалы. Заживало все быстро и без проблем. Рекомендую!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i>📍</i>
+                    <h3>Адрес</h3>
+                    <p>г. Москва, ул. Татуировочная, д. 15</p>
+                </div>
+                <div class="contact-item">
+                    <i>📞</i>
+                    <h3>Телефон</h3>
+                    <p>+7 (999) 123-45-67</p>
+                </div>
+                <div class="contact-item">
+                    <i>⏰</i>
+                    <h3>Часы работы</h3>
+                    <p>Пн-Пт: 10:00 - 20:00<br>Сб-Вс: 11:00 - 18:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 INKERS Тату-студия. Все права защищены.</p>
+        </div>
+    </footer>
+    
+    <!-- Кнопка "Наверх" -->
+    <div class="scroll-to-top" id="scrollToTop">
+        ↑
+    </div>
+    
+    <script>
+        // Функция для кнопки "Наверх"
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        
+        // Показываем/скрываем кнопку при прокрутке
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('show');
+            } else {
+                scrollToTopBtn.classList.remove('show');
+            }
+        });
+        
+        // Плавная прокрутка наверх при клике
+        scrollToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+    
+    <script>
+        // Добавить в существующий <script> блок
+// Получаем модальное окно и элементы
+const modal = document.getElementById("bookingModal");
+const openModalBtn = document.querySelector(".btn"); // Кнопка "Записаться на консультацию"
+const closeModalBtn = document.querySelector(".close");
+
+// Открываем модальное окно
+openModalBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    modal.style.display = "block";
+    document.body.style.overflow = "hidden"; // Предотвращаем прокрутку фона
+});
+
+// Закрываем модальное окно
+closeModalBtn.addEventListener('click', function() {
+    modal.style.display = "none";
+    document.body.style.overflow = ""; // Восстанавливаем прокрутку
+});
+
+// Закрываем модальное окно при клике вне его содержимого
+window.addEventListener('click', function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+        document.body.style.overflow = "";
+    }
+});
+
+// Обработка отправки формы
+document.getElementById("bookingForm").addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Здесь можно добавить код для отправки данных на сервер
+    alert("Спасибо за заявку! Мы свяжемся с вами в ближайшее время.");
+    
+    // Закрываем модальное окно и очищаем форму
+    modal.style.display = "none";
+    document.body.style.overflow = "";
+    this.reset();
+});
+
+    </script>
+</body>
+</html>
